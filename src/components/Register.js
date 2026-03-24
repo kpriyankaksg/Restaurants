@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Register=()=>{
   const [name, setName]= useState("");
@@ -15,6 +16,8 @@ const Register=()=>{
   const [country, setCountry]= useState("");
   const [postalCode, setPostalCode]= useState("");
 
+  const navigate= useNavigate();
+
   const handleSubmit=async (e)=>{
     e.preventDefault();
     console.log(name,email,password,phoneNumber,role,restaurantName,addressLine1,addressLine2,city,state,country,postalCode);
@@ -23,6 +26,9 @@ const Register=()=>{
      name,email,password,phoneNumber,role,restaurantName,addressLine1,addressLine2,city,state,country,postalCode
     });
     console.log(response.data);
+    alert("User Registered Successfully.");
+    navigate('/');
+    
   } catch (error) {
     console.error(error.response.data); // Look here for details
   }

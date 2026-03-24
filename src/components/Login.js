@@ -1,25 +1,53 @@
-import { Link } from "react-router-dom";
+import axios from 'axios';
+import { useState } from 'react';
+import { Link, useNavigate } from "react-router-dom";
 import { BackGround_IMG_URL } from "../utils/constants";
-import {useState} from 'react';
 
 const Login=()=>{
   const [email, setEmail]= useState("");
   const [password, setPassword]= useState("");
-  const handleSubmit=async (event)=>{
-        event.preventDefault();
-        const result= await fetch("http://localhost:5000/api/auth/login",{
-                method:"POST",
-                body:{email, password},
-                headers:{"Content-type":"application/json"}
-        });
-            const data=await result.json();
-            if(data.token){
-              localStorage.setItem("token", data.token);
-              alert("Login Successfully");
-            }
-            else{
-              alert(data.error);
-            }
+  const navigate= useNavigate();
+
+  const handleSubmit=async (e)=>{
+        e.preventDefault();
+        try{
+           const response = await axios.post("http://localhost:5000/api/auth/login",{
+            email, password
+          });
+         
+          console.log(response.data);
+          const result= response.data;
+          if(result.token){
+            console.log("entered into token");
+            localStorage.setItem("token", result.token);
+            alert("Login Successfully.")
+            navigate("/body");
+          }
+          else{
+            console.log("entered into else");
+            alert(result.error);
+          }
+        }
+        catch (error) {
+          alert("Invalid Credentials.");
+         console.error(error.response.data); 
+  }
+        // const result= await fetch("http://localhost:5000/api/auth/login",{
+        //         method:"POST",
+        //         body:{email, password},
+        //         headers:{"Content-type":"application/json"}
+        // });
+        //     const data=await result.json();
+        //       console.log(data);
+        //     if(data.token){
+        //       localStorage.setItem("token", data.token);
+        //       alert("Login Successfully");
+        //       navigate("/body")
+
+        //     }
+        //     else{
+        //       alert(data.error);
+        //     }
 
   }
 

@@ -1,6 +1,7 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
 import './App.css';
+import Body from './components/Body';
 import Login from './components/Login';
 import Profile from "./components/Profile";
 import Register from "./components/Register";
@@ -37,6 +38,10 @@ const appRouter= createBrowserRouter([
   {
     path:"/profile",
     element: <Profile />
+  },
+   {
+    path:"/body",
+    element: <Body />
   }
   
 ]
