@@ -30,7 +30,7 @@ const Register=()=>{
     navigate('/');
     
   } catch (error) {
-    console.error(error.response.data); // Look here for details
+    console.error(error.response.data); 
   }
   };
 
